@@ -241,7 +241,7 @@ The `@Endpoint` annotation marks the class as a Hilla endpoint;
 
 See https://hilla.dev/docs/lit/guides/endpoints[Hilla documentation] for further information.
 
-== Build the Todo View
+=== Build the Todo View
 
 Now, start the application, for example by typing `mvn quarkus:dev` on the
 command line, and let Hilla generate the TypeScript code.
