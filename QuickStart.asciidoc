@@ -26,20 +26,14 @@ You can create a new empty Quarkus project using Maven from the command line
 
 [source,terminal]
 ----
-mvn io.quarkus.platform:quarkus-maven-plugin:3.0.3.Final:create \
-    -DprojectGroupId=com.example.application \
-    -DprojectArtifactId=getting-started \
-    -DplatformVersion=2.16.7.Final
+include::src/main/setup.sh[tag=project-create]
 ----
 
 Once the project is created, enter the `getting-started` directory and add the required extensions to the project:
 
 [source,terminal]
 ----
-mvn io.quarkus.platform:quarkus-maven-plugin:3.0.3.Final:add-extensions \
-    -Dextensions="quarkus-hibernate-orm-panache, \
-                 quarkus-jdbc-h2, \
-                 quarkus-hibernate-validator"
+include::src/main/setup.sh[tag=project-extensions]
 ----
 
 To add the `quarkus-hilla` extensions, you need to specify the full coordinates and version, because the extension is not yet published in the
@@ -47,19 +41,15 @@ https://quarkus.io/guides/extension-registry-user[Quarkus Registry].
 
 [source,terminal]
 ----
-mvn io.quarkus.platform:quarkus-maven-plugin:3.0.3.Final:add-extension \
-    -Dextension=com.github.mcollovati:quarkus-hilla:1.0.0-alpha1
+include::src/main/setup.sh[tag=project-quarkus-hilla]
+
 ----
 
 Or add the dependency manually:
 
 [source,xml]
 ----
-<dependency>
-  <groupId>com.github.mcollovati</groupId>
-  <artifactId>quarkus-hilla</artifactId>
-  <version>1.0.0-alpha1</version>
-</dependency>
+include::src/main/pom.xml[tag=hilla-dependency,indent=0]
 ----
 
 == Configure the project
@@ -73,18 +63,7 @@ Add the plugin definition to the `build -> plugins` section of the POM file.
 <project>
   <build>
     <plugins>
-      <plugin>
-        <groupId>dev.hilla</groupId>
-        <artifactId>hilla-maven-plugin</artifactId>
-        <version>1.3.6</version>
-        <executions>
-          <execution>
-            <goals>
-              <goal>prepare-frontend</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
+include::src/main/pom.xml[tag=hilla-plugin,indent=6]
     </plugins>
   </build>
 </project>
@@ -99,21 +78,14 @@ This is required to correctly generate TypeScript code for endpoints.
 
 [source,properties]
 ----
-com.vaadin.experimental.hillaEngine=true
+include::src/main/configs.properties[tag=vaadin-feature-flags]
 ----
 
 As a last step, you should configure the persistence settings in `application.properties`
 
 [source,properties]
 ----
-quarkus.datasource.db-kind=h2
-quarkus.datasource.jdbc.url=jdbc:h2:mem:rest-crud
-quarkus.datasource.jdbc.driver=org.h2.Driver
-quarkus.datasource.jdbc.max-size=8
-quarkus.datasource.jdbc.min-size=2
-
-quarkus.hibernate-orm.database.generation=drop-and-create
-quarkus.hibernate-orm.log.sql=true
+include::src/main/configs.properties[tag=application.properties]
 ----
 
 To add some sample data, create the file `import.sql` in `src/main/resources/`
@@ -121,10 +93,7 @@ with the following content:
 
 [source,sql]
 ----
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Introduction to Quarkus', true);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Hibernate with Panache', false);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Visit Quarkus website', false);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Start Quarkus project', false);
+include::src/main/sql/import.sql[]
 ----
 
 == Create the application
@@ -138,49 +107,7 @@ in `src/main/resources/com/example/application` with the following content:
 
 [source,java]
 ----
-package com.example.application;
-
-import javax.persistence.Entity;
-import javax.validation.constraints.NotBlank;
-import io.quarkus.hibernate.orm.panache.PanacheEntity;
-
-@Entity
-public class Todo extends PanacheEntity {
-    private boolean done = false;
-    @NotBlank
-    private String task;
-
-    public Todo() {
-    }
-
-    public Todo(String task) {
-        this.task = task;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public boolean isDone() {
-        return done;
-    }
-
-    public void setDone(boolean done) {
-        this.done = done;
-    }
-
-    public String getTask() {
-        return task;
-    }
-
-    public void setTask(String task) {
-        this.task = task;
-    }
-}
+include::src/main/java/Todo.java[]
 ----
 
 === Create a Repository
@@ -192,15 +119,7 @@ with the following content:
 
 [source,java]
 ----
-package com.example.application;
-
-import javax.enterprise.context.ApplicationScoped;
-
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
-
-@ApplicationScoped
-public class TodoRepository implements PanacheRepository<Todo> {
-}
+include::src/main/java/TodoRepository.java[]
 ----
 
 === Create a Typed Server Endpoint
@@ -214,42 +133,7 @@ with the following content:
 
 [source,java]
 ----
-package com.example.application;
-
-import javax.transaction.Transactional;
-import javax.validation.Valid;
-import java.util.List;
-import dev.hilla.Endpoint;
-import dev.hilla.Nonnull;
-import com.vaadin.flow.server.auth.AnonymousAllowed;
-
-@Endpoint
-@AnonymousAllowed
-public class TodoEndpoint {
-    private TodoRepository repository;
-
-    public TodoEndpoint(TodoRepository repository) {
-        this.repository = repository;
-    }
-
-    public @Nonnull List<@Nonnull Todo> findAll() {
-        return repository.listAll();
-    }
-
-    @Transactional
-    public Todo create(@Valid Todo todo) {
-        repository.persist(todo);
-        return todo;
-    }
-
-    @Transactional
-    public Todo update(Todo todo) {
-        Todo entity = repository.findById(todo.getId());
-        entity.setDone(todo.isDone());
-        entity.setTask(todo.getTask());
-        return entity;
-    }
-}
+include::src/main/java/TodoEndpoint.java[]
 ----
 
 The `@Endpoint` annotation marks the class as a Hilla endpoint;
@@ -267,66 +151,7 @@ Create a new file `todo-view.ts` in `frontend` directory, with the following con
 
 [source,typescript]
 ----
-import { html, LitElement } from 'lit';
-import { customElement, state } from 'lit/decorators.js';
-
-import '@vaadin/button';
-import '@vaadin/checkbox';
-import '@vaadin/text-field';
-import { Binder, field } from '@hilla/form';
-import Todo from 'Frontend/generated/com/example/application/Todo';
-import TodoModel from 'Frontend/generated/com/example/application/TodoModel';
-import { TodoEndpoint } from 'Frontend/generated/endpoints';
-
-@customElement('todo-view')
-export class TodoView extends LitElement {
-    @state()
-    private todos: Todo[] = [];
-
-    private binder = new Binder(this, TodoModel);
-
-    render() {
-        return html`
-      <div class="form">
-        <vaadin-text-field label="Task" ${field(this.binder.model.task)}></vaadin-text-field>
-        <vaadin-button theme="primary" @click=${this.createTodo} ?disabled=${this.binder.invalid}>
-          Add
-        </vaadin-button>
-      </div>
-      <div class="todos">
-        ${this.todos.map(
-            (todo) => html`
-            <div class="todo">
-              <vaadin-checkbox
-                ?checked=${todo.done}
-                @checked-changed=${(e: CustomEvent) => this.updateTodoState(todo, e.detail.value)}></vaadin-checkbox>
-              <span>${todo.task}</span>
-            </div>
-        `)}
-      </div>
-    `;
-    }
-
-    async connectedCallback() {
-        super.connectedCallback();
-        this.todos = await TodoEndpoint.findAll();
-    }
-
-    async createTodo() {
-        const createdTodo = await this.binder.submitTo(TodoEndpoint.create);
-        if (createdTodo) {
-            this.todos = [...this.todos, createdTodo];
-            this.binder.clear();
-        }
-    }
-
-    updateTodoState(todo: Todo, done: boolean) {
-        todo.done = done;
-        const updatedTodo = { ...todo };
-        this.todos = this.todos.map((t) => (t.id === todo.id ? updatedTodo : t));
-        TodoEndpoint.update(updatedTodo);
-    }
-}
+include::src/main/typescript/todo-view.ts[]
 ----
 
 In the `frontend` directory create an `index.ts` file, to configure the Vaadin router
@@ -334,18 +159,7 @@ in order to show the Todo view.
 
 [source,typescript]
 ----
-import { Router } from '@vaadin/router';
-import './todo-view'
-
-export const router = new Router(document.querySelector('#outlet'));
-const routes = [
-  {
-    path: '',
-    component: 'todo-view',
-  },
-]
-
-router.setRoutes(routes);
+include::src/main/typescript/index.ts[]
 ----
 
 == Run the application
