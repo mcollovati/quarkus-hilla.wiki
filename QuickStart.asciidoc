@@ -2,6 +2,8 @@
 :toc:
 :icons: font
 :url-quickref: https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/
+:quarkus_hilla_version: 1.0.0-alpha1
+:quarkus_platform_version: 2.16.7.Final
 
 Setting up and running a Hilla application on Quarkus using `quarkus-hilla`
 extension.
@@ -22,43 +24,66 @@ NOTE: `quarkus-hilla` currently supports only Quarkus 2.x and Hilla 1.x.
 
 == Creating a new Quarkus project
 
-You can create a new empty Quarkus project using Maven from the command line
+You can create a new empty Quarkus project using Maven from the command line:
 
-[source,terminal]
+[source,bash,subs="attributes+"]
 ----
-include::src/main/setup.sh[tag=project-create]
+mvn io.quarkus.platform:quarkus-maven-plugin:{quarkus_platform_version}:create \
+    -DprojectGroupId=com.example.application \
+    -DprojectArtifactId=getting-started \
+    -DplatformVersion={quarkus_platform_version}
 ----
+
+NOTE: The following commands will use the maven wrapper,
+because there is an issue with Maven 3.9.0+ and Quarkus versions below 3.0. +
+Check the https://github.com/quarkusio/quarkus/issues/31011[Quarkus issue] for further information.
 
 Once the project is created, enter the `getting-started` directory and add the required extensions to the project:
 
 [source,terminal]
 ----
-include::src/main/setup.sh[tag=project-extensions]
+./mvnw quarkus:add-extensions \
+    -Dextensions="quarkus-hibernate-orm-panache, \
+                  quarkus-jdbc-h2, \
+                  quarkus-hibernate-validator"
 ----
 
-To add the `quarkus-hilla` extensions, you need to specify the full coordinates and version, because the extension is not yet published in the
+To add the `quarkus-hilla` extension, you need to specify the full coordinates and version, because the extension is not yet published in the
 https://quarkus.io/guides/extension-registry-user[Quarkus Registry].
 
-[source,terminal]
+[source,terminal,subs="attributes+"]
 ----
-include::src/main/setup.sh[tag=project-quarkus-hilla]
-
+./mvnw quarkus:add-extension -Dextension=com.github.mcollovati:quarkus-hilla:{quarkus_hilla_version}
 ----
 
 Or add the dependency manually:
 
-[source,xml]
+[source,xml,subs="attributes+"]
 ----
 include::src/main/pom.xml[tag=hilla-dependency,indent=0]
+----
+
+And this is the all-in-one statement to create the project and add the extensions:
+
+[source,terminal,subs="attributes+"]
+----
+mvn io.quarkus.platform:quarkus-maven-plugin:{quarkus_platform_version}:create \
+    -DprojectGroupId=com.example.application \
+    -DprojectArtifactId=getting-started \
+    -DplatformVersion={quarkus_platform_version} \
+    -Dextensions="quarkus-hibernate-orm-panache, \
+                  quarkus-jdbc-h2, \
+                  quarkus-hibernate-validator, \
+                  com.github.mcollovati:quarkus-hilla:{quarkus_hilla_version}"
 ----
 
 == Configure the project
 
 [%hardbreaks]
-Once the extensions are added, you need to configure the `hilla-maven-plugin`.
+Once the extension are added, you need to configure the `hilla-maven-plugin`.
 Add the plugin definition to the `build -> plugins` section of the POM file.
 
-[source,xml]
+[source,xml,subs="attributes+"]
 ----
 <project>
   <build>
@@ -70,7 +95,7 @@ include::src/main/pom.xml[tag=hilla-plugin,indent=6]
 ----
 
 NOTE: If you want to use a specific Hilla version, add the `hilla-bom` to the
-`dependencyManagement` section of your `pom.xml`, and remove the plugin version from the plugin definition.
+`dependencyManagement` section of your `pom.xml` and remove the plugin version from the plugin definition.
 
 Next, you need to enable the `Multi-Module Endpoints Parser & Generator` engine,
 by adding the `vaadin-featureflags.properties` file to `src/main/resources`.
@@ -140,14 +165,14 @@ The `@Endpoint` annotation marks the class as a Hilla endpoint;
 `@AnonymousAllowed` means that methods can be accessed by not authenticated users.
 `@Transactional` is required for operations that modify the database.
 
-See https://hilla.dev/docs/lit/guides/endpoints[Hilla documentation] for further information.
+See the https://hilla.dev/docs/lit/guides/endpoints[Hilla documentation] for further information.
 
 === Build the Todo View
 
 Now, start the application, for example by typing `mvn quarkus:dev` on the
 command line, and let Hilla generate the TypeScript code for you.
 
-Create a new file `todo-view.ts` in `frontend` directory, with the following content:
+Create a new file `todo-view.ts` in the `frontend` directory, with the following content:
 
 [source,typescript]
 ----

@@ -52,7 +52,7 @@
     <dependency>
       <groupId>com.github.mcollovati</groupId>
       <artifactId>quarkus-hilla</artifactId>
-      <version>1.0.0-alpha1</version>
+      <version>{quarkus_hilla_version}</version>
     </dependency>
     # end::hilla-dependency[]
     <dependency>
