@@ -27,27 +27,44 @@ You can create a new empty Quarkus project using Maven from the command line
 [source,terminal]
 ----
 mvn io.quarkus.platform:quarkus-maven-plugin:3.0.3.Final:create \
-    -DprojectGroupId=com.example.application -DprojectArtifactId=getting-started \
+    -DprojectGroupId=com.example.application \
+    -DprojectArtifactId=getting-started \
     -DplatformVersion=2.16.7.Final
 ----
 
-Once the project is created, enter the `getting-started` directory and add the required extension to the project:
+Once the project is created, enter the `getting-started` directory and add the required extensions to the project:
 
 [source,terminal]
 ----
-mvn quarkus:add-extensions -Dextensions=quarkus-hibernate-orm-panache,quarkus-jdbc-h2,quarkus-hibernate-validator
+mvn io.quarkus.platform:quarkus-maven-plugin:3.0.3.Final:add-extensions \
+    -Dextensions="quarkus-hibernate-orm-panache, \
+                 quarkus-jdbc-h2, \
+                 quarkus-hibernate-validator"
 ----
 
-To add `quarkus-hilla` extensions, you need to specify the full coordinates and version, because the extension is not yet published in the
+To add the `quarkus-hilla` extensions, you need to specify the full coordinates and version, because the extension is not yet published in the
 https://quarkus.io/guides/extension-registry-user[Quarkus Registry].
 
 [source,terminal]
 ----
-mvn quarkus:add-extension -Dextension=com.github.mcollovati:quarkus-hilla:1.0.0-alpha1
+mvn io.quarkus.platform:quarkus-maven-plugin:3.0.3.Final:add-extension \
+    -Dextension=com.github.mcollovati:quarkus-hilla:1.0.0-alpha1
+----
+
+Or add the dependency manually:
+
+[source,xml]
+----
+<dependency>
+  <groupId>com.github.mcollovati</groupId>
+  <artifactId>quarkus-hilla</artifactId>
+  <version>1.0.0-alpha1</version>
+</dependency>
 ----
 
 == Configure the project
 
+[%hardbreaks]
 Once the extensions are added, you need to configure the `hilla-maven-plugin`.
 Add the plugin definition to the `build -> plugins` section of the POM file.
 
@@ -74,7 +91,7 @@ Add the plugin definition to the `build -> plugins` section of the POM file.
 ----
 
 NOTE: If you want to use a specific Hilla version, add the `hilla-bom` to the
-`dependencyManagement` section, and remove the version from the plugin definition.
+`dependencyManagement` section of your `pom.xml`, and remove the plugin version from the plugin definition.
 
 Next, you need to enable the `Multi-Module Endpoints Parser & Generator` engine,
 by adding the `vaadin-featureflags.properties` file to `src/main/resources`.
@@ -85,7 +102,7 @@ This is required to correctly generate TypeScript code for endpoints.
 com.vaadin.experimental.hillaEngine=true
 ----
 
-As a last step, you should configure persistence settings in `application.properties`
+As a last step, you should configure the persistence settings in `application.properties`
 
 [source,properties]
 ----
@@ -106,13 +123,13 @@ with the following content:
 ----
 INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Introduction to Quarkus', true);
 INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Hibernate with Panache', false);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Visit Quarkus web site', false);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Star Quarkus project', false);
+INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Visit Quarkus website', false);
+INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Start Quarkus project', false);
 ----
 
 == Create the application
 
-Now that the project is ready, you can start coding the application.
+Now that the project is set up, you can start coding the application.
 
 === Define an entity
 
@@ -188,7 +205,7 @@ public class TodoRepository implements PanacheRepository<Todo> {
 
 === Create a Typed Server Endpoint
 
-To be able to invoke server side operation from the frontend, you will use a
+To be able to invoke server side operations from the frontend, you will use a
 Hilla endpoint. Endpoints are annotated classes, for which Hilla is able to
 generate a TypeScript interface to be used in the front-end code.
 
@@ -236,15 +253,15 @@ public class TodoEndpoint {
 ----
 
 The `@Endpoint` annotation marks the class as a Hilla endpoint;
-`@AnonymousAllowed` means that methods can be access by not authenticated users.
-`@Transactional` is required for operation that modify the database.
+`@AnonymousAllowed` means that methods can be accessed by not authenticated users.
+`@Transactional` is required for operations that modify the database.
 
 See https://hilla.dev/docs/lit/guides/endpoints[Hilla documentation] for further information.
 
 === Build the Todo View
 
 Now, start the application, for example by typing `mvn quarkus:dev` on the
-command line, and let Hilla generate the TypeScript code.
+command line, and let Hilla generate the TypeScript code for you.
 
 Create a new file `todo-view.ts` in `frontend` directory, with the following content:
 
@@ -333,7 +350,7 @@ router.setRoutes(routes);
 
 == Run the application
 
-Restarte the server, open a browser and navigate to http://localhost:8080.
+Restart the server, open a browser and navigate to http://localhost:8080.
 
 You should now have a working Todo application.
 
