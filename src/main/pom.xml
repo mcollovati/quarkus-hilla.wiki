@@ -57,13 +57,13 @@
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-hibernate-validator</artifactId>
     </dependency>
-    <!-- # tag::hilla-dependency[] -->
+    <!-- # tag::quarkus-hilla-dependency[] -->
     <dependency>
       <groupId>com.github.mcollovati</groupId>
       <artifactId>quarkus-hilla</artifactId>
       <version>{quarkus_hilla_version}</version>
     </dependency>
-    <!-- # end::hilla-dependency[] -->
+    <!-- # end::quarkus-hilla-dependency[] -->
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-junit5</artifactId>

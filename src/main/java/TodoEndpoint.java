@@ -27,7 +27,7 @@ public class TodoEndpoint {
     }
 
     @Transactional
-    public Todo update(Todo todo) {
+    public Todo update(@Valid Todo todo) {
         Todo entity = repository.findById(todo.getId());
         entity.setDone(todo.isDone());
         entity.setTask(todo.getTask());
