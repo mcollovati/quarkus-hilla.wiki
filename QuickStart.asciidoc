@@ -21,7 +21,7 @@ This guide is for Quarkus Hilla 2.x. For Quarkus Hilla 1.x see link:QuickStart-1
 
 == Requirements
 
-* JDK 11 or later
+* JDK 17 or later
 * Maven 3.8 or later
 
 == Creating a new Quarkus project
