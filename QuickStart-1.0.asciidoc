@@ -17,7 +17,7 @@ The application will use https://quarkus.io/guides/hibernate-orm-panache[Panache
 to persist items in an in-memory H2 database.
 
 [NOTE]
-This guide is for Quarkus Hilla 1.x. For Quarkus Hilla 2.x see link:QuickStart.asciidoc[this guide].
+This guide is for Quarkus Hilla 1.x. For Quarkus Hilla 2.x see link:QuickStart[this guide].
 
 == Requirements
 
