@@ -19,7 +19,7 @@ The extension is available for the following versions:
 
 To get started you can follow the [Quick Start Guide](https://github.com/mcollovati/quarkus-hilla/wiki/QuickStart) or directly clone the [starter project](https://github.com/mcollovati/quarkus-hilla-starter).
 
-We will actively maintaining both versions.
+We will actively maintain both versions.
 
 Check the [issues](https://github.com/mcollovati/quarkus-hilla/issues) if you want to know what is planned next and feel free to open an issue if you have any problems.
 
