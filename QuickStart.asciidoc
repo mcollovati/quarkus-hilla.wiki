@@ -152,10 +152,10 @@ with the following content:
 
 [source,sql]
 ----
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Introduction to Quarkus', true);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Hibernate with Panache', false);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Visit Quarkus website', false);
-INSERT INTO todo(id, task, done) VALUES (nextval('hibernate_sequence'), 'Start Quarkus project', false);
+INSERT INTO todo(id, task, done) VALUES (nextval('Todo_SEQ'), 'Introduction to Quarkus', true);
+INSERT INTO todo(id, task, done) VALUES (nextval('Todo_SEQ'), 'Hibernate with Panache', false);
+INSERT INTO todo(id, task, done) VALUES (nextval('Todo_SEQ'), 'Visit Quarkus website', false);
+INSERT INTO todo(id, task, done) VALUES (nextval('Todo_SEQ'), 'Start Quarkus project', false);
 ----
 
 == Create the application
@@ -171,8 +171,8 @@ in `src/main/resources/com/example/application` with the following content:
 ----
 package com.example.application;
 
-import javax.persistence.Entity;
-import javax.validation.constraints.NotBlank;
+import jakarta.persistence.Entity;
+import jakarta.validation.constraints.NotBlank;
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
 
 @Entity
@@ -225,7 +225,7 @@ with the following content:
 ----
 package com.example.application;
 
-import javax.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.ApplicationScoped;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 
@@ -247,8 +247,8 @@ with the following content:
 ----
 package com.example.application;
 
-import javax.transaction.Transactional;
-import javax.validation.Valid;
+import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import java.util.List;
 import dev.hilla.Endpoint;
 import dev.hilla.Nonnull;
