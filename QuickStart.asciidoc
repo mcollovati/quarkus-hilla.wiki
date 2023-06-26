@@ -367,7 +367,12 @@ in order to show the Todo view.
 ----
 import { Router } from '@vaadin/router';
 import './todo-view'
+import { color, typography } from "@vaadin/vaadin-lumo-styles/all-imports.js";
 
+const style = document.createElement("style");
+style.innerHTML = `${color.toString()} ${typography.toString()}`;
+
+document.head.appendChild(style);
 export const router = new Router(document.querySelector('#outlet'));
 const routes = [
     {
@@ -428,3 +433,8 @@ And finally start the application by typing
 ----
 java -jar target/quarkus-app/quarkus-run.jar
 ----
+
+
+== Link to source code
+
+Complete source code can be found at https://github.com/mcollovati/quarkus-hilla-todo-example
