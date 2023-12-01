@@ -61,7 +61,7 @@ The POM file should now contain the `quarkus-hilla-react` dependency, the Hilla 
     <dependency>
       <groupId>com.github.mcollovati</groupId>
       <artifactId>quarkus-hilla-react</artifactId>
-      <version>${quarkus_hilla_version}</version>
+      <version>{quarkus_hilla_version}</version>
     </dependency>
   </dependencies>
 </project>
@@ -118,7 +118,6 @@ And this is the all-in-one statement to create the project and add the extension
 mvn io.quarkus.platform:quarkus-maven-plugin:{quarkus_platform_version}:create \
     -DprojectGroupId=com.example.application \
     -DprojectArtifactId=getting-started \
-    -DplatformVersion={quarkus_platform_version} \
     -Dextensions="quarkus-hibernate-orm-panache, \
                   quarkus-jdbc-h2, \
                   quarkus-hibernate-validator, \
