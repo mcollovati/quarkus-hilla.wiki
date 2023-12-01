@@ -1,17 +1,17 @@
-= Quick start
+= Quick start (Lit)
 :toc:
 :icons: font
 :url-quickref: https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/
-:hilla_version: 2.1.0
-:quarkus_hilla_version: 2.0.0-alpha1
-:quarkus_platform_version: 3.1.2.Final
+:hilla_version: 2.4.0
+:quarkus_hilla_version: 2.4.0
+:quarkus_platform_version: 3.5.2
 
 Setting up and running a Hilla application on Quarkus using `quarkus-hilla`
 extension.
 
 == Introduction
 
-Following this guide you will create a simple Todo List application using Hilla and Quarkus.
+Following this guide you will create a simple Todo List application using Hilla and Quarkus, using https://lit.dev/[Lit] for front-end devlopment.
 
 The application will use https://quarkus.io/guides/hibernate-orm-panache[Panache]
 to persist items in an in-memory H2 database.
