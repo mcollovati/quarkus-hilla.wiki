@@ -2,8 +2,8 @@
 
 Quarkus-Hilla provides specialized implementations of `CrudRepositoryService` and `ListRepositoryService`
 designed for seamless integration with both `quarkus-spring-data-jpa` and `quarkus-hibernate-orm-panache` extensions.
-This integration simplifies the usage of [Hilla Auto Crud](https://hilla.dev/docs/react/components/auto-crud),
-[Auto Grid](https://hilla.dev/docs/react/components/auto-grid), and [Auto Form](https://hilla.dev/docs/react/components/auto-form)
+This integration simplifies the usage of Hilla  https://hilla.dev/docs/react/components/auto-crud[Auto Crud],
+https://hilla.dev/docs/react/components/auto-grid[Auto Grid], and https://hilla.dev/docs/react/components/auto-form[Auto Form]
 components in your Quarkus project.
 
 
