@@ -25,6 +25,7 @@ The following gives an overview of the applied hacks.
     * support for package level @NonNullApi
         ** added own @NonNullApi annotation
         ** added new AnnotationMatcher for it to NonnullPluginConfig.Processor on bytecode
+- removed the `DevToolsMessageHandler` service loader descriptor from 'hilla-dev-mode' artifact, because of `DevToolsDatabase` plugin Spring coupling.
 
 .Replaced and dropped Spring related method calls
 [%autowidth]
@@ -80,6 +81,7 @@ These refactorings can be done by the Hilla team to ease the development and imp
 
 - Replacement of field injection with constructor injection
 - Remove direct usage of ApplicationContext in Hilla components, providing instead the required beans or collections of beans
+- Refactor and avoid shortcuts to Spring API such as `ApplicationContextProvider.getApplicationContext()`
 - Hilla OOB Jandex index
 
 === (Major) Refactorings resulting in possible public API breakage
